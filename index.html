@@ -54,7 +54,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     
     <script>
         tailwind.config = {
@@ -549,12 +549,228 @@
             .hero-reel img { animation: none; opacity: 0; }
             .hero-reel img:first-child { opacity: 1; }
         }
+
+        /* Christmas season: a polished blush, berry, evergreen and champagne-gold accent set */
+        .holiday-announcement {
+            position: relative;
+            z-index: 41;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 2.55rem;
+            padding: .4rem .65rem;
+            overflow: hidden;
+            color: #fff;
+            background: linear-gradient(100deg, #7d2144 0%, #b52d62 48%, #7d2144 100%);
+            border-bottom: 1px solid rgba(212, 175, 55, .55);
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .025em;
+        }
+        .holiday-marquee-viewport { width: min(100%, 58rem); overflow: hidden; }
+        .holiday-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: holidayMarquee 25s linear infinite;
+            will-change: transform;
+        }
+        .holiday-announcement:hover .holiday-marquee-track,
+        .holiday-announcement:focus-within .holiday-marquee-track { animation-play-state: paused; }
+        .holiday-marquee-run {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            gap: .7rem;
+            padding-right: 2.5rem;
+            white-space: nowrap;
+        }
+        .holiday-announcement a { color: #ffe6ae; text-decoration: underline; text-underline-offset: 3px; }
+        .holiday-sparkle { color: #ffe6ae; animation: holidayTwinkle 1.8s ease-in-out infinite alternate; }
+        @keyframes holidayMarquee { to { transform: translateX(-50%); } }
+        @keyframes holidayTwinkle { to { opacity: .55; transform: scale(.86); } }
+        .holiday-hero-scene {
+            position: absolute;
+            z-index: 5;
+            top: 0;
+            right: clamp(1rem, 5vw, 5rem);
+            bottom: 0;
+            width: min(38vw, 28rem);
+            pointer-events: none;
+        }
+        .holiday-global-balloons {
+            position: fixed;
+            z-index: 35;
+            top: 5.1rem;
+            right: clamp(1rem, 5vw, 5rem);
+            width: min(34vw, 23rem);
+            height: 6rem;
+            pointer-events: none;
+            opacity: .96;
+        }
+        .holiday-balloon {
+            position: absolute;
+            width: 3.1rem;
+            height: 3.8rem;
+            border-radius: 52% 52% 48% 48%;
+            box-shadow: inset -5px -6px 12px rgba(40, 20, 22, .2), 0 8px 20px rgba(61, 30, 26, .16);
+            transform-origin: 50% -3.5rem;
+            animation: holidayBalloonSway 4s ease-in-out infinite;
+        }
+        .holiday-balloon--berry { top: 1.2rem; right: 84%; background: radial-gradient(ellipse at 30% 25%, #ffd4df 0 5%, #e65a79 12%, #b8204d 68%, #751b3a 100%); }
+        .holiday-balloon--champagne { top: 2.1rem; right: 59%; background: radial-gradient(ellipse at 30% 25%, #fff8dc 0 5%, #f1d279 12%, #bd8d36 68%, #795319 100%); animation-delay: -.9s; }
+        .holiday-balloon--evergreen { top: .75rem; right: 34%; background: radial-gradient(ellipse at 30% 25%, #d9f2d9 0 5%, #51a874 12%, #18704b 68%, #10442f 100%); animation-delay: -1.7s; }
+        .holiday-balloon--rose { top: 1.8rem; right: 9%; background: radial-gradient(ellipse at 30% 25%, #ffe0f0 0 5%, #f493bd 12%, #cc4b88 68%, #82335e 100%); animation-delay: -2.4s; }
+        .holiday-balloon::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -.35rem;
+            width: .42rem;
+            height: .42rem;
+            background: var(--balloon-knot, #a57826);
+            clip-path: polygon(50% 0, 100% 100%, 0 100%);
+            transform: translateX(-50%);
+        }
+        .holiday-balloon::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: -3.9rem;
+            height: 3.95rem;
+            border-left: 1px solid rgba(255,255,255,.83);
+            transform: translateX(-50%);
+        }
+        .holiday-balloon-knot {
+            position: absolute;
+            top: -4.25rem;
+            left: 50%;
+            width: .6rem;
+            height: .6rem;
+            border: 2px solid var(--balloon-knot, #d4af37);
+            border-radius: 50%;
+            transform: translateX(-50%);
+        }
+        .holiday-balloon--berry, .holiday-balloon--berry .holiday-balloon-knot { --balloon-knot: #d74466; }
+        .holiday-balloon--champagne, .holiday-balloon--champagne .holiday-balloon-knot { --balloon-knot: #bd8d36; }
+        .holiday-balloon--evergreen, .holiday-balloon--evergreen .holiday-balloon-knot { --balloon-knot: #267d54; }
+        .holiday-balloon--rose, .holiday-balloon--rose .holiday-balloon-knot { --balloon-knot: #d4649b; }
+        @keyframes holidayBalloonSway { 0%,100% { transform: rotate(-5deg) translateY(0); } 50% { transform: rotate(5deg) translateY(5px); } }
+        .holiday-tree-wrap {
+            position: absolute;
+            bottom: .9rem;
+            width: clamp(6rem, 13vw, 9rem);
+            filter: drop-shadow(0 12px 12px rgba(50, 30, 28, .18));
+            transform-origin: 50% 100%;
+            animation: holidayTreeBreathe 4.5s ease-in-out infinite;
+        }
+        .holiday-tree-wrap--left { left: clamp(1.25rem, 4vw, 4rem); bottom: 1.25rem; width: clamp(5rem, 11vw, 7.5rem); animation-delay: -1.6s; }
+        .holiday-tree-wrap--right { right: clamp(1.25rem, 4vw, 4rem); }
+        .holiday-tree-wrap svg { display: block; width: 100%; height: auto; }
+        .holiday-auth-greeting {
+            margin: 0 0 1.1rem;
+            padding: .8rem 1rem;
+            border: 1px solid #efd89d;
+            border-radius: 1rem;
+            color: #743148;
+            background: linear-gradient(100deg, #fff8e6, #fff0f5 70%, #fff8e6);
+            font-size: .76rem;
+            font-weight: 700;
+            line-height: 1.55;
+            text-align: center;
+        }
+        .holiday-auth-greeting strong { color: #a16d19; }
+        body.dark-theme .holiday-auth-greeting { border-color: #765137; color: #ffe8ef; background: linear-gradient(100deg, #342922, #3a202e 70%, #342922); }
+        @media (max-width: 767px) {
+            .holiday-announcement { min-height: 2.4rem; font-size: .65rem; }
+            .holiday-announcement .holiday-announcement-extra { display: none; }
+            .holiday-marquee-track { animation-duration: 21s; }
+            .holiday-hero-scene { right: .6rem; width: 36vw; opacity: .88; }
+            .holiday-global-balloons { top: 4.8rem; right: .4rem; width: min(58vw, 14rem); height: 5.1rem; }
+            .holiday-balloon { width: 1.65rem; height: 2.25rem; }
+            .holiday-balloon--berry { top: .9rem; right: 84%; }
+            .holiday-balloon--champagne { top: 1.55rem; right: 59%; }
+            .holiday-balloon--evergreen { top: .6rem; right: 34%; }
+            .holiday-balloon--rose { top: 1.35rem; right: 9%; }
+            .holiday-balloon::after { height: 3.3rem; top: -3.25rem; }
+            .holiday-balloon-knot { top: -3.6rem; }
+            .holiday-tree-wrap--left { left: .25rem; right: auto; bottom: .45rem; width: clamp(3.7rem, 16vw, 5.5rem); }
+            .holiday-tree-wrap--right { right: .25rem; bottom: .3rem; width: clamp(4.2rem, 18vw, 6.2rem); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .holiday-sparkle, .holiday-balloon, .holiday-tree-wrap { animation: none !important; }
+            .holiday-marquee-track { animation: none !important; transform: none !important; width: 100%; justify-content: center; }
+            .holiday-marquee-run { white-space: normal; }
+            .holiday-marquee-run[aria-hidden="true"] { display: none; }
+            .holiday-announcement .holiday-announcement-extra { display: none; }
+        }
+
+        /* ===== CHRISTMAS POP-UP ===== */
+        .xp { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgba(30,13,21,.72); font-family: 'Nunito','Plus Jakarta Sans',sans-serif; }
+        .xp[hidden] { display: none; }
+        .xp *, .xp *::before, .xp *::after { box-sizing: border-box; }
+        .xp-card { position: relative; display: grid; grid-template-columns: 16rem 1fr; width: min(100%, 42rem); max-height: 92vh; overflow-y: auto; background: #fffdf8; color: #2b1820; border-radius: 14px; box-shadow: 0 0 0 2px #e5bd56, 0 24px 50px rgba(0,0,0,.4); }
+        .xp-art { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px 16px; text-align: center; color: #fff; background: linear-gradient(160deg,#a81f58 0%,#6d1238 55%,#0d4a31 55.2%,#0b3a27 100%); }
+        .xp-art::after { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(255,223,142,.8); border-radius: 8px; pointer-events: none; }
+        .xp-club { font-size: 11px; font-weight: 900; letter-spacing: .22em; color: #ffdf8e; }
+        .xp-tree { display: block; width: 120px; height: 144px; }
+        .xp-seal { padding: 7px 18px; background: #e5bd56; color: #3c1020; font: 900 26px/1.1 'Baloo 2','Nunito',sans-serif; border-radius: 4px; box-shadow: 4px 4px 0 rgba(0,0,0,.3); transform: rotate(-3deg); }
+        .xp-body { display: flex; flex-direction: column; justify-content: center; padding: 34px 30px 26px; }
+        .xp-kicker { margin: 0; font-size: 12px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; color: #9a6a12; }
+        .xp-title { margin: 6px 0 0; font: 800 42px/1.02 'Baloo 2','Nunito',sans-serif; color: #3c2130; }
+        .xp-text { margin: 12px 0 0; font-size: 14px; font-weight: 700; line-height: 1.6; color: #625963; }
+        .xp-text strong { color: #ce2e70; font-weight: 900; }
+        .xp-note { margin: 12px 0 0; padding: 8px 12px; border-left: 4px solid #e5bd56; background: #fff6dd; font-size: 12.5px; font-weight: 700; color: #6b5b62; }
+        .xp-cta { margin-top: 18px; padding: 14px 18px; border: 0; border-radius: 8px; background: #c42a68; color: #fff; font: 900 15px 'Nunito',sans-serif; cursor: pointer; box-shadow: 0 5px 0 #7b1740; transition: transform .08s, box-shadow .08s; }
+        .xp-cta:hover { background: #ad225a; }
+        .xp-cta:active { transform: translateY(4px); box-shadow: 0 1px 0 #7b1740; }
+        .xp-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 34px; height: 34px; border: 2px solid #3c2130; border-radius: 6px; background: #fff; color: #3c2130; font: 900 20px/1 'Nunito',sans-serif; cursor: pointer; }
+        .xp-close:hover { background: #3c2130; color: #fff; }
+        .xp-end { position: absolute; left: 50%; top: 50%; width: 280px; height: 350px; margin: -175px 0 0 -140px; pointer-events: none; }
+        .xp-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #fffdf8; border-radius: 14px; box-shadow: inset 0 0 0 2px #e5bd56; }
+        .xp-face .xp-tree { width: 150px; height: 180px; }
+        .xp-face p { margin: 0; padding: 0 14px; font: 800 30px/1.15 'Baloo 2','Nunito',sans-serif; color: #c42a68; text-align: center; }
+        @media (max-width: 640px) {
+            .xp-card { grid-template-columns: 1fr; width: min(100%, 24rem); }
+            .xp-art { padding: 18px 16px; gap: 8px; }
+            .xp-art .xp-tree { width: 70px; height: 84px; }
+            .xp-body { padding: 20px 22px 22px; }
+            .xp-title { font-size: 34px; }
+        }
     </style>
 </head>
 <body class="relative min-h-screen flex flex-col justify-between selection:bg-glitz-softblush selection:text-glitz-magenta">
 
     <!-- Interactive Animated Glitter Canvas -->
     <canvas id="glitterCanvas"></canvas>
+
+    <!-- Fixed decorative balloon cluster persists across all routed pages -->
+    <div id="holidayBalloons" class="holiday-global-balloons" aria-hidden="true">
+        <div class="holiday-balloon holiday-balloon--berry"><span class="holiday-balloon-knot"></span></div>
+        <div class="holiday-balloon holiday-balloon--champagne"><span class="holiday-balloon-knot"></span></div>
+        <div class="holiday-balloon holiday-balloon--evergreen"><span class="holiday-balloon-knot"></span></div>
+        <div class="holiday-balloon holiday-balloon--rose"><span class="holiday-balloon-knot"></span></div>
+    </div>
+
+    <!-- Christmas season announcement: informational only; no pricing or checkout calculation changes -->
+    <div class="holiday-announcement" role="region" aria-label="Christmas promotion: Merry Christmas from Glitz by Maya. Enjoy 10% off in our holiday sale.">
+        <div class="holiday-marquee-viewport">
+            <div class="holiday-marquee-track">
+                <div class="holiday-marquee-run">
+                    <span class="holiday-sparkle" aria-hidden="true">✦</span>
+                    <span>Merry Christmas from Glitz by Maya — enjoy 10% off in our holiday sale!</span>
+                    <a href="#collection" data-route="collection" class="holiday-announcement-extra">Shop the festive collection</a>
+                    <span class="holiday-sparkle" aria-hidden="true">✦</span>
+                </div>
+                <div class="holiday-marquee-run" aria-hidden="true">
+                    <span class="holiday-sparkle">✦</span>
+                    <span>Merry Christmas from Glitz by Maya — enjoy 10% off in our holiday sale!</span>
+                    <span class="holiday-announcement-extra">Shop the festive collection</span>
+                    <span class="holiday-sparkle">✦</span>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Navigation Header -->
     <header class="sticky top-0 z-40 glass-nav transition-all duration-300">
@@ -662,6 +878,24 @@
         </div>
     </div>
 
+    <div id="holidayPromo" class="xp" hidden aria-hidden="true">
+        <section class="xp-card" role="dialog" aria-modal="true" aria-labelledby="holidayPromoTitle" aria-describedby="holidayPromoDescription">
+            <button type="button" class="xp-close" onclick="closeHolidayPromo()" aria-label="Close Christmas promotion">&times;</button>
+            <div class="xp-art" aria-hidden="true">
+                <span class="xp-club">THE GLITZ HOLIDAY CLUB</span>
+                <svg class="xp-tree" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 14L72 42H62L84 68H70L94 98H6L30 68H16L38 42H28Z" fill="#2f9d68"/><path d="M50 14L72 42H62L84 68H70L94 98H50Z" fill="#1c7a4c"/><rect x="43" y="98" width="14" height="16" fill="#9a6238"/><path d="M50 1l4 10h11l-9 7 3 11-9-6-9 6 3-11-9-7h11z" fill="#ffd45e"/><g fill="#ffd45e"><circle cx="47" cy="41" r="4"/><circle cx="29" cy="88" r="4.5"/></g><g fill="#f2558e"><circle cx="62" cy="62" r="4.5"/><circle cx="50" cy="82" r="4"/></g><g fill="#fff"><circle cx="37" cy="64" r="4"/><circle cx="73" cy="87" r="4.5"/></g></svg>
+                <span class="xp-seal">10% OFF</span>
+            </div>
+            <div class="xp-body">
+                <p class="xp-kicker">&#10022; A little Christmas sparkle</p>
+                <h2 id="holidayPromoTitle" class="xp-title">Merry Christmas!</h2>
+                <p id="holidayPromoDescription" class="xp-text">Our holiday sale brings <strong>10% off</strong> for the season. Product prices and final checkout totals are managed by our team, so this banner does not apply a discount automatically.</p>
+                <p class="xp-note">Your festive finds are waiting&mdash;shop the collection and glow all season.</p>
+                <button type="button" class="xp-cta" onclick="closeHolidayPromo(); navigateTo('collection')">Explore festive favourites &rarr;</button>
+            </div>
+        </section>
+    </div>
+
     <main id="appMain">
     <div id="page-home" class="page-view active">
     <!-- Hero Banner Section -->
@@ -673,6 +907,34 @@
             <img src="https://res.cloudinary.com/drmxokidg/image/upload/v1795381708/hkywlvihhnvarjskskx1.jpg" alt="Golden body shimmer" loading="lazy" decoding="async">
             <img src="https://res.cloudinary.com/drmxokidg/image/upload/v1795381709/j3nckk42ycxmnjjcpywx.jpg" alt="Luxury beauty care product" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://cdn.shortpixel.ai/spai/q_glossy+ret_img+to_auto/whattowearhub.com/wp-content/uploads/2025/02/10_Red-Lipstick-for-a-Bold-Statement2.jpg'">
         </div>
+        <!-- Festive, non-interactive hero artwork; decorative only -->
+        <div class="holiday-hero-scene" aria-hidden="true">
+            <div class="holiday-tree-wrap holiday-tree-wrap--left">
+<svg viewBox="0 0 180 250" role="presentation" focusable="false">
+                    <path d="M90 10 102 34 128 28 120 52 148 61 127 79 155 94 126 107 150 127 116 137 136 158 105 164 119 190 61 190 75 164 44 158 64 137 30 127 54 107 25 94 53 79 32 61 60 52 52 28 78 34Z" fill="#176344" stroke="#fff7e9" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M90 10 102 34 128 28 120 52 148 61 127 79 155 94 126 107 150 127 116 137 136 158 105 164 119 190 90 190Z" fill="#0f5035" opacity=".45"/>
+                    <path d="M76 190h28v34H76z" fill="#9b5f3a"/>
+                    <path d="M85 224h10v8H85z" fill="#7b442d"/>
+                    <path d="M59 69c16 13 48 13 64 0M43 112c28 17 67 17 94 0M58 151c19 13 46 13 65 0" fill="none" stroke="#d4af37" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="79" cy="58" r="5" fill="#e84277"/><circle cx="111" cy="89" r="5" fill="#f2d37d"/><circle cx="72" cy="101" r="5" fill="#f1a0bf"/><circle cx="104" cy="127" r="5" fill="#e84277"/><circle cx="81" cy="145" r="5" fill="#f2d37d"/><circle cx="113" cy="158" r="5" fill="#f1a0bf"/>
+                    <path d="m90 1 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#f4d47d" stroke="#fff" stroke-width="1.5"/>
+                    <ellipse cx="90" cy="235" rx="48" ry="7" fill="#fff" opacity=".55"/>
+                </svg>
+            </div>
+            <div class="holiday-tree-wrap holiday-tree-wrap--right">
+<svg viewBox="0 0 180 250" role="presentation" focusable="false">
+                    <path d="M90 10 102 34 128 28 120 52 148 61 127 79 155 94 126 107 150 127 116 137 136 158 105 164 119 190 61 190 75 164 44 158 64 137 30 127 54 107 25 94 53 79 32 61 60 52 52 28 78 34Z" fill="#176344" stroke="#fff7e9" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M90 10 102 34 128 28 120 52 148 61 127 79 155 94 126 107 150 127 116 137 136 158 105 164 119 190 90 190Z" fill="#0f5035" opacity=".45"/>
+                    <path d="M76 190h28v34H76z" fill="#9b5f3a"/>
+                    <path d="M85 224h10v8H85z" fill="#7b442d"/>
+                    <path d="M59 69c16 13 48 13 64 0M43 112c28 17 67 17 94 0M58 151c19 13 46 13 65 0" fill="none" stroke="#d4af37" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="79" cy="58" r="5" fill="#e84277"/><circle cx="111" cy="89" r="5" fill="#f2d37d"/><circle cx="72" cy="101" r="5" fill="#f1a0bf"/><circle cx="104" cy="127" r="5" fill="#e84277"/><circle cx="81" cy="145" r="5" fill="#f2d37d"/><circle cx="113" cy="158" r="5" fill="#f1a0bf"/>
+                    <path d="m90 1 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#f4d47d" stroke="#fff" stroke-width="1.5"/>
+                    <ellipse cx="90" cy="235" rx="48" ry="7" fill="#fff" opacity=".55"/>
+                </svg>
+            </div>
+        </div>
+
         <!-- Floating Ambient Background Circles -->
         <div class="absolute top-12 left-10 w-72 h-72 bg-glitz-softblush rounded-full filter blur-3xl opacity-70 animate-pulse"></div>
         <div class="absolute bottom-10 right-10 w-96 h-96 bg-glitz-pink/10 rounded-full filter blur-3xl opacity-60"></div>
@@ -681,9 +943,9 @@
             
             <!-- Left Hero Text Content -->
             <div class="hero-copy space-y-6 text-center lg:text-left">
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-glitz-pink/30 shadow-sm text-xs font-bold tracking-wider text-glitz-magenta uppercase">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 border border-glitz-pink/30 shadow-sm text-xs font-bold tracking-wider text-glitz-magenta uppercase">
                     <i data-lucide="sparkles" class="w-3.5 h-3.5 text-glitz-magenta"></i>
-                
+                    <span>Merry Christmas · Season of Glow</span>
                 </div>
                 
                 <h1 class="text-[1.65rem] sm:text-6xl lg:text-7xl font-serif font-extrabold text-glitz-dark leading-[1.1]">
@@ -1400,6 +1662,7 @@
         <div class="bg-white max-w-md w-full rounded-[2rem] p-6 sm:p-8 relative shadow-2xl" style="max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch">
             <button type="button" onclick="closeAuthModal()" class="absolute top-5 right-5 text-gray-400 hover:text-glitz-dark" aria-label="Close account dialog"><i data-lucide="x" class="w-6 h-6"></i></button>
             <div class="text-center mb-6"><div class="w-12 h-12 mx-auto rounded-2xl bg-glitz-softblush flex items-center justify-center text-glitz-magenta"><i data-lucide="sparkles" class="w-6 h-6"></i></div><p class="text-xs uppercase tracking-widest text-glitz-magenta font-bold mt-4">Welcome to Glitz by Maya</p><h2 id="authTitle" class="font-serif font-bold text-3xl text-glitz-dark mt-1">Sign in</h2><p id="authSubtitle" class="text-xs text-gray-500 mt-2">Save favourites, track orders, and glow with us.</p></div>
+            <div class="holiday-auth-greeting" role="note"><span aria-hidden="true">🎄 ✨ </span><strong>Merry Christmas!</strong> Wishing you a season full of joy, beauty and a little extra sparkle. <span aria-hidden="true"> ✨</span></div>
             <div id="authTabs" class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-glitz-blush mb-6"><button id="loginTab" type="button" onclick="setAuthMode('login')" class="py-2.5 rounded-lg text-xs font-bold bg-white text-glitz-magenta shadow-sm">Sign in</button><button id="signupTab" type="button" onclick="setAuthMode('signup')" class="py-2.5 rounded-lg text-xs font-bold text-gray-500">Create account</button></div>
             <form id="loginForm" class="space-y-4">
                 <label class="block text-xs font-bold text-gray-600">Email<input name="email" type="email" required autocomplete="email" class="mt-2 w-full px-4 py-3 rounded-xl bg-glitz-blush border border-glitz-softblush focus:outline-none focus:border-glitz-magenta" placeholder="you@example.com"></label>
@@ -3985,6 +4248,121 @@
             renderProfile();
             navigateTo(location.hash.slice(1) || 'home', false);
         };
+    </script>
+    <script>
+        // Informational holiday promotion only. This code never reads or mutates product/cart/payment amounts.
+        (function () {
+            const promo = document.getElementById('holidayPromo');
+            if (!promo) return;
+            const card = promo.querySelector('.xp-card');
+            const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let lastFocusedElement = null;
+            let closing = false;
+
+            function finish() {
+                promo.hidden = true;
+                closing = false;
+                const end = promo.querySelector('.xp-end');
+                if (end) end.remove();
+                card.getAnimations && card.getAnimations().forEach(a => a.cancel());
+                card.style.visibility = '';
+            }
+
+            // Sharp pop: fast, one small overshoot, no blur
+            function open() {
+                lastFocusedElement = document.activeElement;
+                promo.hidden = false;
+                promo.setAttribute('aria-hidden', 'false');
+                if (!calm && card.animate) {
+                    promo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120 });
+                    card.animate([
+                        { transform: 'scale(.6)', opacity: 0 },
+                        { transform: 'scale(1.04)', opacity: 1, offset: .7 },
+                        { transform: 'scale(1)', opacity: 1 }
+                    ], { duration: 260, easing: 'cubic-bezier(.2,.9,.3,1)' });
+                }
+                promo.querySelector('.xp-close').focus({ preventScroll: true });
+            }
+
+            // Card flips away, tree snaps in, then it all shatters
+            window.closeHolidayPromo = function () {
+                if (promo.hidden || closing) return;
+                closing = true;
+                promo.setAttribute('aria-hidden', 'true');
+                try { sessionStorage.setItem('glitzHolidayPromoSeen', '1'); } catch (_) {}
+                if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus({ preventScroll: true });
+                if (calm || !card.animate) return finish();
+
+                card.animate([
+                    { transform: 'perspective(1000px) rotateY(0deg) scale(1)' },
+                    { transform: 'perspective(1000px) rotateY(90deg) scale(.7)' }
+                ], { duration: 180, easing: 'cubic-bezier(.5,0,1,1)', fill: 'forwards' }).onfinish = showTree;
+            };
+
+            function showTree() {
+                card.style.visibility = 'hidden';
+                const end = document.createElement('div');
+                end.className = 'xp-end';
+                end.setAttribute('role', 'status');
+                end.innerHTML = '<div class="xp-face">' + promo.querySelector('.xp-tree').outerHTML + '<p>Happy shopping!</p></div>';
+                promo.appendChild(end);
+                end.animate([
+                    { transform: 'perspective(1000px) rotateY(-90deg) scale(.7)' },
+                    { transform: 'perspective(1000px) rotateY(0deg) scale(1)' }
+                ], { duration: 220, easing: 'cubic-bezier(.2,1.5,.4,1)' });
+                window.setTimeout(function () { shatter(end); }, 900);
+            }
+
+            function shatter(end) {
+                const face = end.firstChild, cols = 4, rows = 5, pts = [];
+                for (let y = 0; y <= rows; y++) {
+                    pts[y] = [];
+                    for (let x = 0; x <= cols; x++) {
+                        pts[y][x] = [
+                            x * 100 / cols + (x > 0 && x < cols ? (Math.random() - .5) * 14 : 0),
+                            y * 100 / rows + (y > 0 && y < rows ? (Math.random() - .5) * 11 : 0)
+                        ];
+                    }
+                }
+                function shard(a, b, c) {
+                    const piece = face.cloneNode(true);
+                    const cx = (a[0] + b[0] + c[0]) / 3, cy = (a[1] + b[1] + c[1]) / 3;
+                    piece.style.clipPath = 'polygon(' + [a, b, c].map(p => p[0] + '% ' + p[1] + '%').join(',') + ')';
+                    piece.style.transformOrigin = cx + '% ' + cy + '%';
+                    end.appendChild(piece);
+                    piece.animate([
+                        { transform: 'translate(0,0) rotate(0deg) scale(1)', opacity: 1 },
+                        { opacity: 1, offset: .6 },
+                        { transform: 'translate(' + (cx - 50) * 9 + 'px,' + (cy - 50) * 9 + 'px) rotate(' + (Math.random() - .5) * 400 + 'deg) scale(.6)', opacity: 0 }
+                    ], { duration: 420, easing: 'cubic-bezier(.1,.8,.3,1)', fill: 'forwards' });
+                }
+                for (let r = 0; r < rows; r++) {
+                    for (let k = 0; k < cols; k++) {
+                        shard(pts[r][k], pts[r][k + 1], pts[r + 1][k]);
+                        shard(pts[r][k + 1], pts[r + 1][k + 1], pts[r + 1][k]);
+                    }
+                }
+                face.remove();
+                promo.animate([{ opacity: 1 }, { opacity: 1, offset: .5 }, { opacity: 0 }], { duration: 430, fill: 'forwards' }).onfinish = function () {
+                    this.cancel();
+                    finish();
+                };
+            }
+
+            window.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && !promo.hidden) window.closeHolidayPromo();
+            });
+            promo.addEventListener('click', function (event) {
+                if (event.target === promo) window.closeHolidayPromo();
+            });
+            let alreadySeen = false;
+            try { alreadySeen = sessionStorage.getItem('glitzHolidayPromoSeen') === '1'; } catch (_) {}
+            if (!alreadySeen) {
+                window.setTimeout(function () {
+                    if (document.visibilityState !== 'hidden') open();
+                }, 1800);
+            }
+        })();
     </script>
 </body>
 </html>
