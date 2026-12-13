@@ -706,37 +706,38 @@
         }
 
         /* ===== CHRISTMAS POP-UP ===== */
-        .xp { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgba(30,13,21,.72); font-family: 'Nunito','Plus Jakarta Sans',sans-serif; }
+        .xp { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; overflow: hidden; background: rgba(28,21,23,.74); font-family: 'Plus Jakarta Sans',sans-serif; }
         .xp[hidden] { display: none; }
         .xp *, .xp *::before, .xp *::after { box-sizing: border-box; }
-        .xp-card { position: relative; display: grid; grid-template-columns: 16rem 1fr; width: min(100%, 42rem); max-height: 92vh; overflow-y: auto; background: #fffdf8; color: #2b1820; border-radius: 14px; box-shadow: 0 0 0 2px #e5bd56, 0 24px 50px rgba(0,0,0,.4); }
-        .xp-art { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px 16px; text-align: center; color: #fff; background: linear-gradient(160deg,#a81f58 0%,#6d1238 55%,#0d4a31 55.2%,#0b3a27 100%); }
-        .xp-art::after { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(255,223,142,.8); border-radius: 8px; pointer-events: none; }
-        .xp-club { font-size: 11px; font-weight: 900; letter-spacing: .22em; color: #ffdf8e; }
-        .xp-tree { display: block; width: 120px; height: 144px; }
-        .xp-seal { padding: 7px 18px; background: #e5bd56; color: #3c1020; font: 900 26px/1.1 'Baloo 2','Nunito',sans-serif; border-radius: 4px; box-shadow: 4px 4px 0 rgba(0,0,0,.3); transform: rotate(-3deg); }
-        .xp-body { display: flex; flex-direction: column; justify-content: center; padding: 34px 30px 26px; }
-        .xp-kicker { margin: 0; font-size: 12px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; color: #9a6a12; }
-        .xp-title { margin: 6px 0 0; font: 800 42px/1.02 'Baloo 2','Nunito',sans-serif; color: #3c2130; }
-        .xp-text { margin: 12px 0 0; font-size: 14px; font-weight: 700; line-height: 1.6; color: #625963; }
-        .xp-text strong { color: #ce2e70; font-weight: 900; }
-        .xp-note { margin: 12px 0 0; padding: 8px 12px; border-left: 4px solid #e5bd56; background: #fff6dd; font-size: 12.5px; font-weight: 700; color: #6b5b62; }
-        .xp-cta { margin-top: 18px; padding: 14px 18px; border: 0; border-radius: 8px; background: #c42a68; color: #fff; font: 900 15px 'Nunito',sans-serif; cursor: pointer; box-shadow: 0 5px 0 #7b1740; transition: transform .08s, box-shadow .08s; }
-        .xp-cta:hover { background: #ad225a; }
-        .xp-cta:active { transform: translateY(4px); box-shadow: 0 1px 0 #7b1740; }
-        .xp-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 34px; height: 34px; border: 2px solid #3c2130; border-radius: 6px; background: #fff; color: #3c2130; font: 900 20px/1 'Nunito',sans-serif; cursor: pointer; }
-        .xp-close:hover { background: #3c2130; color: #fff; }
-        .xp-end { position: absolute; left: 50%; top: 50%; width: 280px; height: 350px; margin: -175px 0 0 -140px; pointer-events: none; }
-        .xp-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #fffdf8; border-radius: 14px; box-shadow: inset 0 0 0 2px #e5bd56; }
-        .xp-face .xp-tree { width: 150px; height: 180px; }
-        .xp-face p { margin: 0; padding: 0 14px; font: 800 30px/1.15 'Baloo 2','Nunito',sans-serif; color: #c42a68; text-align: center; }
-        @media (max-width: 640px) {
-            .xp-card { grid-template-columns: 1fr; width: min(100%, 24rem); }
-            .xp-art { padding: 18px 16px; gap: 8px; }
-            .xp-art .xp-tree { width: 70px; height: 84px; }
-            .xp-body { padding: 20px 22px 22px; }
-            .xp-title { font-size: 34px; }
-        }
+        .xp-card { position: relative; width: min(100%, 24rem); max-height: 94vh; overflow-x: hidden; overflow-y: auto; text-align: center; background: #FFF0F5; color: #1C1517; border-radius: 28px; box-shadow: 0 0 0 3px #D4AF37, 0 0 45px rgba(255,46,147,.5); }
+        .xp-top { position: relative; padding: 18px 20px 46px; color: #fff; background: radial-gradient(circle at 50% 0, #FF69B4, #FF2E93 42%, #E60067 100%); }
+        .xp-top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 22px; background: radial-gradient(circle at 12px 22px, #FFF0F5 14px, transparent 15px) repeat-x; background-size: 24px 22px; }
+        .xp-club { font-size: 10px; font-weight: 800; letter-spacing: .28em; }
+        .xp-deal { margin-top: 6px; font: 800 78px/1 'Playfair Display',serif; font-variant-numeric: lining-nums; text-shadow: 0 4px 0 rgba(28,21,23,.22); }
+        .xp-deal small { display: block; font: 800 13px/1.6 'Plus Jakarta Sans',sans-serif; letter-spacing: .5em; padding-left: .5em; }
+        .xp-orb { position: absolute; top: 0; width: 2px; background: #D4AF37; transform-origin: top; animation: xpSway 2.4s ease-in-out infinite alternate; }
+        .xp-orb::after { content: ""; position: absolute; left: -12px; bottom: -24px; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 32% 30%, #fff, #E5A99C 35%, #D4AF37); box-shadow: 0 4px 8px rgba(28,21,23,.25); }
+        .xp-orb--a { left: 30px; height: 46px; } .xp-orb--b { left: 62px; height: 84px; animation-delay: -1.2s; }
+        .xp-orb--c { right: 62px; height: 70px; animation-delay: -.6s; }
+        @keyframes xpSway { from { transform: rotate(7deg); } to { transform: rotate(-7deg); } }
+        .xp-body { padding: 6px 26px 24px; }
+        .xp-title { margin: 0; font: italic 700 34px/1.15 'Playfair Display',serif; color: #E60067; }
+        .xp-rule { margin: 8px 0; color: #D4AF37; letter-spacing: .6em; font-size: 12px; }
+        .xp-text { margin: 0; font-size: 14px; line-height: 1.65; color: #2D282A; }
+        .xp-cta { position: relative; overflow: hidden; width: 100%; margin-top: 18px; padding: 15px; border: 0; border-radius: 999px; background: linear-gradient(100deg,#FF2E93,#E60067); color: #fff; font: 800 14px 'Plus Jakarta Sans',sans-serif; cursor: pointer; box-shadow: 0 10px 24px -6px rgba(230,0,103,.65); transition: transform .15s; }
+        .xp-cta::after { content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; background: linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent); animation: xpShine 2.6s infinite; }
+        @keyframes xpShine { 0%,45% { left: -40%; } 100% { left: 130%; } }
+        .xp-cta:hover { transform: translateY(-2px); }
+        .xp-later { margin-top: 10px; border: 0; background: none; color: #A3485E; font: 600 12px 'Plus Jakarta Sans',sans-serif; text-decoration: underline; cursor: pointer; }
+        .xp-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255,255,255,.95); color: #E60067; font: 800 20px/1 'Plus Jakarta Sans',sans-serif; cursor: pointer; }
+        .xp-end { position: absolute; left: 50%; top: 50%; width: 290px; height: 370px; margin: -185px 0 0 -145px; pointer-events: none; }
+        .xp-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; color: #fff; border-radius: 28px; background: radial-gradient(circle at 50% 28%, #FF69B4, #FF2E93 40%, #E60067 100%); box-shadow: inset 0 0 0 3px #D4AF37; }
+        .xp-face svg { width: 130px; height: 156px; }
+        .xp-face p { margin: 14px 0 4px; font: italic 700 36px/1.15 'Playfair Display',serif; }
+        .xp-face span { font-size: 13px; font-weight: 600; }
+        .xp-star { position: absolute; left: 50%; top: 50%; color: #D4AF37; font-size: 22px; pointer-events: none; }
+        @media (max-height: 640px) { .xp-deal { font-size: 58px; } .xp-title { font-size: 28px; } .xp-body { padding-bottom: 16px; } }
+        @media (prefers-reduced-motion: reduce) { .xp-orb, .xp-cta::after { animation: none; } }
     </style>
 </head>
 <body class="relative min-h-screen flex flex-col justify-between selection:bg-glitz-softblush selection:text-glitz-magenta">
@@ -881,17 +882,17 @@
     <div id="holidayPromo" class="xp" hidden aria-hidden="true">
         <section class="xp-card" role="dialog" aria-modal="true" aria-labelledby="holidayPromoTitle" aria-describedby="holidayPromoDescription">
             <button type="button" class="xp-close" onclick="closeHolidayPromo()" aria-label="Close Christmas promotion">&times;</button>
-            <div class="xp-art" aria-hidden="true">
-                <span class="xp-club">THE GLITZ HOLIDAY CLUB</span>
-                <svg class="xp-tree" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 14L72 42H62L84 68H70L94 98H6L30 68H16L38 42H28Z" fill="#2f9d68"/><path d="M50 14L72 42H62L84 68H70L94 98H50Z" fill="#1c7a4c"/><rect x="43" y="98" width="14" height="16" fill="#9a6238"/><path d="M50 1l4 10h11l-9 7 3 11-9-6-9 6 3-11-9-7h11z" fill="#ffd45e"/><g fill="#ffd45e"><circle cx="47" cy="41" r="4"/><circle cx="29" cy="88" r="4.5"/></g><g fill="#f2558e"><circle cx="62" cy="62" r="4.5"/><circle cx="50" cy="82" r="4"/></g><g fill="#fff"><circle cx="37" cy="64" r="4"/><circle cx="73" cy="87" r="4.5"/></g></svg>
-                <span class="xp-seal">10% OFF</span>
+            <div class="xp-top">
+                <i class="xp-orb xp-orb--a" aria-hidden="true"></i><i class="xp-orb xp-orb--b" aria-hidden="true"></i><i class="xp-orb xp-orb--c" aria-hidden="true"></i>
+                <div class="xp-club">GLITZ BY MAYA</div>
+                <div class="xp-deal">10%<small>OFF</small></div>
             </div>
             <div class="xp-body">
-                <p class="xp-kicker">&#10022; A little Christmas sparkle</p>
                 <h2 id="holidayPromoTitle" class="xp-title">Merry Christmas!</h2>
-                <p id="holidayPromoDescription" class="xp-text">Our holiday sale brings <strong>10% off</strong> for the season. Product prices and final checkout totals are managed by our team, so this banner does not apply a discount automatically.</p>
-                <p class="xp-note">Your festive finds are waiting&mdash;shop the collection and glow all season.</p>
-                <button type="button" class="xp-cta" onclick="closeHolidayPromo(); navigateTo('collection')">Explore festive favourites &rarr;</button>
+                <div class="xp-rule" aria-hidden="true">&#10022;&#10022;&#10022;</div>
+                <p id="holidayPromoDescription" class="xp-text">Glow through the festive season with 10% off our glazes, balms, scrubs and shimmer.</p>
+                <button type="button" class="xp-cta" onclick="closeHolidayPromo(); navigateTo('collection')">Shop the holiday sale &rarr;</button>
+                <button type="button" class="xp-later" onclick="closeHolidayPromo()">Maybe later</button>
             </div>
         </section>
     </div>
@@ -4289,28 +4290,52 @@
                 if (promo.hidden || closing) return;
                 closing = true;
                 promo.setAttribute('aria-hidden', 'true');
-                try { sessionStorage.setItem('glitzHolidayPromoSeen', '1'); } catch (_) {}
                 if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus({ preventScroll: true });
                 if (calm || !card.animate) return finish();
 
+                // fun spin: wind up, whirl round three times while shrinking
                 card.animate([
-                    { transform: 'perspective(1000px) rotateY(0deg) scale(1)' },
-                    { transform: 'perspective(1000px) rotateY(90deg) scale(.7)' }
-                ], { duration: 180, easing: 'cubic-bezier(.5,0,1,1)', fill: 'forwards' }).onfinish = showTree;
+                    { transform: 'rotate(0deg) scale(1)' },
+                    { transform: 'rotate(-18deg) scale(1.08)', offset: .2 },
+                    { transform: 'rotate(1080deg) scale(.08)' }
+                ], { duration: 1100, easing: 'cubic-bezier(.55,0,.6,1)', fill: 'forwards' }).onfinish = showNote;
             };
 
-            function showTree() {
+            function sparkle(end) {
+                for (let i = 0; i < 18; i++) {
+                    const star = document.createElement('b');
+                    const angle = i / 18 * Math.PI * 2, far = 190 + Math.random() * 70;
+                    star.className = 'xp-star';
+                    star.textContent = i % 2 ? '\u2726' : '\u2727';
+                    end.appendChild(star);
+                    star.animate([
+                        { transform: 'translate(-50%,-50%) scale(.2)', opacity: 1 },
+                        { transform: 'translate(' + Math.cos(angle) * far + 'px,' + Math.sin(angle) * far + 'px) rotate(360deg) scale(1.3)', opacity: 0 }
+                    ], { duration: 1100, easing: 'cubic-bezier(.1,.7,.3,1)', fill: 'forwards' }).onfinish = () => star.remove();
+                }
+            }
+
+            // the card whirls back out as the "Happy shopping" note, then does a little jig
+            function showNote() {
                 card.style.visibility = 'hidden';
                 const end = document.createElement('div');
                 end.className = 'xp-end';
                 end.setAttribute('role', 'status');
-                end.innerHTML = '<div class="xp-face">' + promo.querySelector('.xp-tree').outerHTML + '<p>Happy shopping!</p></div>';
+                end.innerHTML = '<div class="xp-face"><svg viewBox="0 0 100 120" aria-hidden="true"><path d="M50 14L72 42H62L84 68H70L94 98H6L30 68H16L38 42H28Z" fill="#FFF0F5"/><rect x="43" y="98" width="14" height="16" fill="#D4AF37"/><path d="M50 1l4 10h11l-9 7 3 11-9-6-9 6 3-11-9-7h11z" fill="#ffd45e"/><g fill="#FF2E93"><circle cx="47" cy="41" r="4"/><circle cx="62" cy="62" r="4.5"/><circle cx="50" cy="82" r="4"/><circle cx="29" cy="88" r="4.5"/></g><g fill="#D4AF37"><circle cx="37" cy="64" r="4"/><circle cx="73" cy="87" r="4.5"/></g></svg><p>Happy shopping!</p><span>With love, Glitz by Maya</span></div>';
                 promo.appendChild(end);
                 end.animate([
-                    { transform: 'perspective(1000px) rotateY(-90deg) scale(.7)' },
-                    { transform: 'perspective(1000px) rotateY(0deg) scale(1)' }
-                ], { duration: 220, easing: 'cubic-bezier(.2,1.5,.4,1)' });
-                window.setTimeout(function () { shatter(end); }, 900);
+                    { transform: 'rotate(-720deg) scale(.08)' },
+                    { transform: 'rotate(14deg) scale(1.1)', offset: .65 },
+                    { transform: 'rotate(-7deg) scale(.96)', offset: .82 },
+                    { transform: 'rotate(0deg) scale(1)' }
+                ], { duration: 1100, easing: 'ease-out' }).onfinish = function () {
+                    sparkle(end);
+                    end.animate([
+                        { transform: 'rotate(0deg)' }, { transform: 'rotate(-5deg)' }, { transform: 'rotate(5deg)' },
+                        { transform: 'rotate(-3deg)' }, { transform: 'rotate(0deg)' }
+                    ], { duration: 700, delay: 500 });
+                    window.setTimeout(function () { shatter(end); }, 1900);
+                };
             }
 
             function shatter(end) {
@@ -4330,11 +4355,13 @@
                     piece.style.clipPath = 'polygon(' + [a, b, c].map(p => p[0] + '% ' + p[1] + '%').join(',') + ')';
                     piece.style.transformOrigin = cx + '% ' + cy + '%';
                     end.appendChild(piece);
+                    const out = (cx - 50) * 2.6, up = (cy - 50) * 2.2;
                     piece.animate([
-                        { transform: 'translate(0,0) rotate(0deg) scale(1)', opacity: 1 },
-                        { opacity: 1, offset: .6 },
-                        { transform: 'translate(' + (cx - 50) * 9 + 'px,' + (cy - 50) * 9 + 'px) rotate(' + (Math.random() - .5) * 400 + 'deg) scale(.6)', opacity: 0 }
-                    ], { duration: 420, easing: 'cubic-bezier(.1,.8,.3,1)', fill: 'forwards' });
+                        { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+                        { transform: 'translate(' + out * .12 + 'px,' + up * .12 + 'px) rotate(0deg)', opacity: 1, offset: .18 },
+                        { transform: 'translate(' + out + 'px,' + (up - 30) + 'px) rotate(' + (Math.random() - .5) * 120 + 'deg)', opacity: 1, offset: .52 },
+                        { transform: 'translate(' + out * 1.5 + 'px,' + (up + innerHeight * .7) + 'px) rotate(' + (Math.random() - .5) * 420 + 'deg)', opacity: 0 }
+                    ], { duration: 1800 + Math.random() * 300, easing: 'cubic-bezier(.35,.1,.6,1)', fill: 'forwards' });
                 }
                 for (let r = 0; r < rows; r++) {
                     for (let k = 0; k < cols; k++) {
@@ -4343,7 +4370,7 @@
                     }
                 }
                 face.remove();
-                promo.animate([{ opacity: 1 }, { opacity: 1, offset: .5 }, { opacity: 0 }], { duration: 430, fill: 'forwards' }).onfinish = function () {
+                promo.animate([{ opacity: 1 }, { opacity: 1, offset: .75 }, { opacity: 0 }], { duration: 2150, fill: 'forwards' }).onfinish = function () {
                     this.cancel();
                     finish();
                 };
@@ -4355,13 +4382,14 @@
             promo.addEventListener('click', function (event) {
                 if (event.target === promo) window.closeHolidayPromo();
             });
-            let alreadySeen = false;
-            try { alreadySeen = sessionStorage.getItem('glitzHolidayPromoSeen') === '1'; } catch (_) {}
-            if (!alreadySeen) {
-                window.setTimeout(function () {
-                    if (document.visibilityState !== 'hidden') open();
-                }, 1800);
+            // Shows on every visit and refresh
+            function openWhenVisible() {
+                if (document.visibilityState !== 'hidden') return open();
+                document.addEventListener('visibilitychange', openWhenVisible, { once: true });
             }
+            window.setTimeout(openWhenVisible, 1200);
+            // also when the page is restored with the browser's back button
+            window.addEventListener('pageshow', function (event) { if (event.persisted) open(); });
         })();
     </script>
 </body>
